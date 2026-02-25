@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Notice {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  isPinned  Boolean  @default(false)
+  viewCount Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Teacher {
+  id         Int       @id @default(autoincrement())
+  subject    String
+  name       String
+  courseName String
+  duration   String
+  lectures   Lecture[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Lecture {
+  id            Int      @id @default(autoincrement())
+  teacherId     Int
+  teacher       Teacher  @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  youtubeUrl    String   // 유튜브 URL (ID 파싱용)
+  title         String   // 강의명
+  thumbnailUrl  String   // 추출한 썸네일 이미지 주소
+  videoDuration String   // 수동 입력 영상 길이
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: vision138_db
+    environment:
+      POSTGRES_USER: vision_admin
+      POSTGRES_PASSWORD: vision_password
+      POSTGRES_DB: vision138
+    ports:
+      - "5432:5432"
+    volumes:
+      - vision138_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  vision138_data:
