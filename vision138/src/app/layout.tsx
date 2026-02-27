@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/layout/Header";
-import SiteFooter from "@/components/layout/SiteFooter";
+import ClientLayout from "@/components/layout/ClientLayout";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -11,19 +10,23 @@ export const metadata: Metadata = {
   description: "고등 내신과 수능을 동시에 잡는 프리미엄 입시 전문 원격 학원입니다.",
 };
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className="[scrollbar-gutter:stable;]">
-      <body className={`${inter.className} antialiased bg-slate-50 text-slate-900`}>
-        <Header />
-        <main className="min-h-screen pt-16">
+    <html lang="ko" suppressHydrationWarning className="[scrollbar-gutter:stable;]">
+      <body suppressHydrationWarning className={`${inter.className} antialiased bg-slate-50 text-slate-900`}>
+        <ClientLayout>
           {children}
-        </main>
-        <SiteFooter />
+        </ClientLayout>
       </body>
     </html>
   );

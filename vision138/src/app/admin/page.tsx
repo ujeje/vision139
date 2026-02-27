@@ -10,7 +10,7 @@ export default function AdminDashboard() {
             </div>
 
             <p className="text-slate-500">
-                비전138 원격학원 통합 관리자 시스템입니다. 좌측 메뉴를 통해 학원 콘텐츠를 관리하세요.
+                비전138 원격학원 통합 관리자 시스템입니다. 메뉴를 통해 학원 콘텐츠를 관리하세요.
             </p>
 
             <div className="grid gap-6 md:grid-cols-3">

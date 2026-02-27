@@ -6,7 +6,10 @@ import { revalidatePath } from "next/cache";
 export async function getTeachers() {
     try {
         return await prisma.teacher.findMany({
-            orderBy: { createdAt: "desc" },
+            orderBy: [
+                { displayOrder: "asc" },
+                { createdAt: "desc" }
+            ],
         });
     } catch (error) {
         console.error("Error fetching teachers:", error);
@@ -14,10 +17,13 @@ export async function getTeachers() {
     }
 }
 
-export async function createTeacher(data: { subject: string; name: string; courseName: string; duration: string }) {
+export async function createTeacher(data: { subject: string; name: string; courseName: string; duration: string; displayOrder?: number }) {
     try {
         const teacher = await prisma.teacher.create({
-            data,
+            data: {
+                ...data,
+                displayOrder: data.displayOrder || 0
+            },
         });
         revalidatePath("/admin/teachers");
         revalidatePath("/lectures");
@@ -43,12 +49,15 @@ export async function deleteTeacher(id: number) {
 
 export async function updateTeacher(
     id: number,
-    data: { subject: string; name: string; courseName: string; duration: string }
+    data: { subject: string; name: string; courseName: string; duration: string; displayOrder?: number }
 ) {
     try {
         await prisma.teacher.update({
             where: { id },
-            data,
+            data: {
+                ...data,
+                displayOrder: data.displayOrder || 0
+            },
         });
         revalidatePath("/admin/teachers");
         revalidatePath("/lectures");

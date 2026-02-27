@@ -13,7 +13,7 @@ export default function AdminTeachersPage() {
 
     // 수정 모드 관리 상태
     const [editingId, setEditingId] = useState<number | null>(null);
-    const [formData, setFormData] = useState({ subject: "", name: "", courseName: "", duration: "" });
+    const [formData, setFormData] = useState({ subject: "", name: "", courseName: "", duration: "", displayOrder: 0 });
 
     async function loadTeachers() {
         const data = await getTeachers();
@@ -26,7 +26,10 @@ export default function AdminTeachersPage() {
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
+        setFormData(prev => ({
+            ...prev,
+            [name]: name === "displayOrder" ? parseInt(value) || 0 : value
+        }));
     };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -49,7 +52,7 @@ export default function AdminTeachersPage() {
                 alert("선생님이 등록되었습니다.");
             }
 
-            setFormData({ subject: "", name: "", courseName: "", duration: "" });
+            setFormData({ subject: "", name: "", courseName: "", duration: "", displayOrder: 0 });
             setEditingId(null);
             await loadTeachers();
         } catch (error) {
@@ -67,12 +70,13 @@ export default function AdminTeachersPage() {
             name: teacher.name,
             courseName: teacher.courseName,
             duration: teacher.duration || "",
+            displayOrder: teacher.displayOrder || 0,
         });
     };
 
     const handleCancelEdit = () => {
         setEditingId(null);
-        setFormData({ subject: "", name: "", courseName: "", duration: "" });
+        setFormData({ subject: "", name: "", courseName: "", duration: "", displayOrder: 0 });
     };
 
     const handleDelete = async (id: number) => {
@@ -116,6 +120,13 @@ export default function AdminTeachersPage() {
                             <Label>강의 기간</Label>
                             <Input name="duration" value={formData.duration} onChange={handleChange} placeholder="2개월, 주 2회 등" />
                         </div>
+                        <div className="space-y-2">
+                            <div className="flex items-center justify-between">
+                                <Label>노출 순서</Label>
+                                <span className="text-[10px] text-slate-400 font-medium">*작은 숫자 우선</span>
+                            </div>
+                            <Input type="number" name="displayOrder" value={formData.displayOrder} onChange={handleChange} placeholder="0" />
+                        </div>
 
                         <div className="pt-2 flex flex-col gap-2">
                             <Button type="submit" disabled={isSubmitting} className={`w-full rounded-none font-bold ${editingId ? "bg-slate-700 hover:bg-slate-600" : "bg-slate-900 hover:bg-slate-800"}`}>
@@ -135,6 +146,7 @@ export default function AdminTeachersPage() {
                     <Table>
                         <TableHeader className="bg-slate-50 border-b border-slate-200">
                             <TableRow>
+                                <TableHead className="w-16">순서</TableHead>
                                 <TableHead>과목</TableHead>
                                 <TableHead>이름</TableHead>
                                 <TableHead>과정명</TableHead>
@@ -144,13 +156,14 @@ export default function AdminTeachersPage() {
                         <TableBody>
                             {teachers.length === 0 ? (
                                 <TableRow>
-                                    <TableCell colSpan={4} className="text-center h-32 text-slate-500">
+                                    <TableCell colSpan={5} className="text-center h-32 text-slate-500">
                                         등록된 선생님이 없습니다.
                                     </TableCell>
                                 </TableRow>
                             ) : (
                                 teachers.map((teacher) => (
                                     <TableRow key={teacher.id} className={editingId === teacher.id ? "bg-slate-50/50" : ""}>
+                                        <TableCell className="text-center font-medium text-slate-400">{teacher.displayOrder}</TableCell>
                                         <TableCell className="font-semibold text-slate-800">{teacher.subject}</TableCell>
                                         <TableCell className="font-bold text-slate-900">{teacher.name}</TableCell>
                                         <TableCell className="text-slate-600">{teacher.courseName}</TableCell>

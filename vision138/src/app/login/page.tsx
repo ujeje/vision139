@@ -21,12 +21,12 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-background px-4 py-20 pt-32">
+        <div className="flex flex-col items-center justify-center min-h-screen bg-background px-4 pb-20 pt-32 md:pt-32">
             <div className="w-full max-w-[440px] animate-in fade-in slide-in-from-bottom-4 duration-700">
                 {/* 상단 타이틀 */}
                 <div className="text-center mb-10">
                     <h1 className="text-4xl font-black tracking-tighter text-slate-800 mb-3">
-                        VISION <span className="text-primary italic">138</span>
+                        VISION <span className="text-primary">138</span>
                     </h1>
                     <p className="text-slate-500 font-medium tracking-tight">당신의 미래를 위한 프리미엄 학습 솔루션</p>
                 </div>
@@ -66,7 +66,7 @@ export default function LoginPage() {
                         </Button>
 
                         {/* 하단 링크 */}
-                        <div className="flex items-center justify-center space-x-6 pt-6 text-[13px] font-bold text-slate-400">
+                        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-5 pt-6 text-[12px] sm:text-[13px] font-bold text-slate-400 whitespace-nowrap">
                             <Link href="/signup" className="hover:text-primary transition-colors">
                                 회원가입
                             </Link>

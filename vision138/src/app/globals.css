@@ -51,30 +51,30 @@
   --radius: 1rem;
   --background: oklch(0.99 0.005 240);
   --foreground: oklch(0.25 0.02 240);
-  
+
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.25 0.02 240);
-  
+
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.25 0.02 240);
-  
+
   /* Serene Blue Pastel */
   --primary: oklch(0.65 0.12 245);
   --primary-foreground: oklch(0.99 0.005 245);
-  
+
   /* Soft Lavender */
   --secondary: oklch(0.92 0.03 280);
   --secondary-foreground: oklch(0.4 0.1 280);
-  
+
   --muted: oklch(0.95 0.01 240);
   --muted-foreground: oklch(0.5 0.02 240);
-  
+
   --accent: oklch(0.94 0.04 220);
   --accent-foreground: oklch(0.3 0.1 220);
-  
+
   --destructive: oklch(0.6 0.18 25);
   --destructive-foreground: oklch(0.98 0.01 25);
-  
+
   --border: oklch(0.9 0.01 240 / 0.8);
   --input: oklch(0.9 0.01 240 / 0.8);
   --ring: oklch(0.65 0.12 245 / 0.4);
@@ -83,16 +83,16 @@
 .dark {
   --background: oklch(0.18 0.02 240);
   --foreground: oklch(0.95 0.01 240);
-  
+
   --card: oklch(0.22 0.02 240);
   --card-foreground: oklch(0.95 0.01 240);
-  
+
   --primary: oklch(0.7 0.1 245);
   --primary-foreground: oklch(0.18 0.02 240);
-  
+
   --secondary: oklch(0.28 0.04 280);
   --secondary-foreground: oklch(0.9 0.03 280);
-  
+
   --border: oklch(1 0 0 / 12%);
 }
 
@@ -100,6 +100,7 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/20;
     font-feature-settings: "cv02", "cv03", "cv04", "ss01";
@@ -107,14 +108,22 @@
 }
 
 /* Custom Utilities for Premium Look */
-.glass {
-  @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
-}
-
 .soft-shadow {
-  @apply shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)];
+  box-shadow: 0 10px 40px -15px rgba(0, 0, 0, 0.05);
 }
 
 .pastel-gradient {
   background: linear-gradient(135deg, oklch(0.95 0.05 240) 0%, oklch(0.94 0.06 280) 100%);
+}
+
+/* ReactQuill Editor Content Image Responsiveness & Whitespace Preservation */
+.quill-content {
+  white-space: pre-wrap;
+}
+
+.quill-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 1.5rem 0;
 }
